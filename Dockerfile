@@ -1,24 +1,36 @@
-# Use the official OpenJDK 17 image as the base image
-FROM openjdk:17-jdk-alpine
+#1 base image (os)
 
-# Set metadata
-LABEL maintainer="trainwithshubham@gmail.com"
-LABEL version="1.0"
-LABEL description="A Java Quotes application"
+FROM eclipse-temurin:17-jdk-alpine 
 
-# Set the working directory inside the container
+
+
+#2 working dirctory for the /app toh yaha /app ek container ka folder hai jb container run hoga toh voh vaha hye ga
+
 WORKDIR /app
 
-# Copy the source code into the container
+#3 copy the code from the host to the container (working dir)
+
 COPY src/Main.java /app/Main.java
 
-COPY quotes.txt quotes.txt
+COPY quotes.txt quotes.txt 
 
-# Compile the Java code
+#4 now we need to install the libraries or compile the code 
+
 RUN javac Main.java
 
-# Expose port 8000 for the HTTP server
+#5 toh humhe pta chla ke yeh app sirf port 8000 pr he run krte hia toh hum he EXPOSE use krna hoga
+
 EXPOSE 8000
 
-# Run the Java application when the container starts
-CMD ["java", "Main"]
+
+#6 toh ab humhe serve krna hia kyo ke run command se sirf container ready hai pura app chlane ke liye but continosly run
+# krne ke liye CMD or ENTERPOINT use krna pdta hai jo end me cotinously container run krta rehta ahi 
+
+CMD ["java","Main"]
+
+#toh docker file se image build krne ke commdn 
+# docker build -t humhare image ka naam:aur uska tag ka naam 
+
+#eg. docker build -t java-quotes:latest path of Dockerfile agr usi me hai toh .
+
+ 
