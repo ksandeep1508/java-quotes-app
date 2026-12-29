@@ -33,4 +33,11 @@ CMD ["java","Main"]
 
 #eg. docker build -t java-quotes:latest path of Dockerfile agr usi me hai toh .
 
+# toh isme docker image toh baan gye ab image to container babani hai uske command
+# docker run -d -p 8000:8000 --name container_ka_naam name_of_the_image:version_or_tag
+
+#eg: docker run -d -p 8000:8000 --name quotes-app-java java-quotes:latest
+
+
+
  
